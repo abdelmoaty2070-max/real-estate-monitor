@@ -1,7 +1,7 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { Crosshair, ExternalLink, Map as MapIcon } from 'lucide-react';
+import { ChevronDown, ChevronUp, Crosshair, ExternalLink, Map as MapIcon } from 'lucide-react';
 import type { Locale, MonitorEvent } from '../types/monitor';
 
 export interface GulfMapProps {
@@ -49,6 +49,7 @@ export const GulfMap: React.FC<GulfMapProps> = ({
   onSelectEvent,
 }) => {
   const isAr = locale === 'ar';
+  const [calloutExpanded, setCalloutExpanded] = useState(true);
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
@@ -74,7 +75,12 @@ export const GulfMap: React.FC<GulfMapProps> = ({
     markersLayerRef.current = L.layerGroup().addTo(map);
     mapInstanceRef.current = map;
 
+    const resizeTimer = window.setTimeout(() => {
+      map.invalidateSize();
+    }, 150);
+
     return () => {
+      window.clearTimeout(resizeTimer);
       map.remove();
       mapInstanceRef.current = null;
       markersLayerRef.current = null;
@@ -156,42 +162,69 @@ export const GulfMap: React.FC<GulfMapProps> = ({
         <div ref={mapContainerRef} style={{ height: '100%', width: '100%' }} />
 
         {activeEvent && (
-          <div className="rem-map-callout">
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 6 }}>
-              <span className="rem-badge rem-badge-delay">
-                {isAr ? `قوة الأثر: ${activeEvent.impactScore}/100` : `Impact: ${activeEvent.impactScore}/100`}
+          <div className={`rem-map-callout ${calloutExpanded ? '' : 'collapsed'}`}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: calloutExpanded ? 6 : 0 }}>
+              <span className="rem-badge rem-badge-delay" style={{ fontVariantNumeric: 'tabular-nums' }}>
+                <span dir="ltr">{activeEvent.impactScore}/100</span>
+                <span>{isAr ? 'قوة الأثر' : 'Impact'}</span>
               </span>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
-                {isAr ? activeEvent.city : activeEvent.cityEn} ({activeEvent.country})
-              </span>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <span style={{ fontSize: '0.73rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+                  {isAr ? activeEvent.city : activeEvent.cityEn} ({activeEvent.country})
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setCalloutExpanded((prev) => !prev)}
+                  aria-label={calloutExpanded ? (isAr ? 'طي البطاقة' : 'Collapse card') : (isAr ? 'عرض التفاصيل' : 'Expand card')}
+                  style={{
+                    background: 'var(--bg-muted)',
+                    border: '1px solid var(--border-subtle)',
+                    borderRadius: 6,
+                    width: 24,
+                    height: 24,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                    color: 'var(--text-primary)',
+                    padding: 0,
+                  }}
+                >
+                  {calloutExpanded ? <ChevronDown size={14} /> : <ChevronUp size={14} />}
+                </button>
+              </div>
             </div>
 
-            <div style={{ fontWeight: 700, fontSize: '0.92rem', marginBottom: 3 }}>
-              {isAr ? activeEvent.project : activeEvent.projectEn}
-            </div>
-            <div style={{ fontSize: '0.78rem', color: 'var(--color-primary)', fontWeight: 600, marginBottom: 6 }}>
-              {isAr ? activeEvent.developer : activeEvent.developerEn}
-            </div>
-            <p style={{ margin: '0 0 8px 0', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
-              {isAr ? activeEvent.summary : activeEvent.summaryEn}
-            </p>
+            {calloutExpanded && (
+              <>
+                <div style={{ fontWeight: 700, fontSize: '0.88rem', marginBottom: 3 }}>
+                  {isAr ? activeEvent.project : activeEvent.projectEn}
+                </div>
+                <div style={{ fontSize: '0.76rem', color: 'var(--color-primary)', fontWeight: 600, marginBottom: 6 }}>
+                  {isAr ? activeEvent.developer : activeEvent.developerEn}
+                </div>
+                <p style={{ margin: '0 0 8px 0', fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+                  {isAr ? activeEvent.summary : activeEvent.summaryEn}
+                </p>
 
-            <a
-              href={activeEvent.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 5,
-                fontSize: '0.76rem',
-                fontWeight: 600,
-                color: 'var(--color-primary)',
-              }}
-            >
-              <span>{isAr ? `المصدر: ${activeEvent.sourceName}` : `Source: ${activeEvent.sourceName}`}</span>
-              <ExternalLink size={12} />
-            </a>
+                <a
+                  href={activeEvent.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 5,
+                    fontSize: '0.74rem',
+                    fontWeight: 600,
+                    color: 'var(--color-primary)',
+                  }}
+                >
+                  <span>{isAr ? `المصدر: ${activeEvent.sourceName}` : `Source: ${activeEvent.sourceName}`}</span>
+                  <ExternalLink size={12} />
+                </a>
+              </>
+            )}
           </div>
         )}
       </div>

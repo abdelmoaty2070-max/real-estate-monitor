@@ -60,17 +60,38 @@ export const DeveloperIndex: React.FC<DeveloperIndexProps> = ({
                 </div>
               </div>
 
-              <div style={{ textAlign: 'end' }}>
-                <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--text-primary)' }}>
+              <div style={{ textAlign: 'end', flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 2 }}>
+                <div
+                  dir="ltr"
+                  style={{
+                    fontWeight: 700,
+                    fontSize: '0.95rem',
+                    color: 'var(--text-primary)',
+                    fontVariantNumeric: 'tabular-nums',
+                    lineHeight: 1.2,
+                  }}
+                >
                   {dev.complianceScore}%
                 </div>
-                <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
-                  {isAr ? `تسليم في الموعد ${dev.onTimeRate}%` : `On-time ${dev.onTimeRate}%`}
+                <div
+                  style={{
+                    fontSize: '0.7rem',
+                    color: 'var(--text-secondary)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 4,
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  <span>{isAr ? 'تسليم في الموعد' : 'On-time'}</span>
+                  <span dir="ltr" style={{ fontVariantNumeric: 'tabular-nums', fontWeight: 600 }}>
+                    {dev.onTimeRate}%
+                  </span>
                 </div>
               </div>
             </div>
 
-            <div className="rem-progress-track">
+            <div className="rem-progress-track" style={{ marginTop: 4 }}>
               <div
                 className="rem-progress-fill"
                 style={{

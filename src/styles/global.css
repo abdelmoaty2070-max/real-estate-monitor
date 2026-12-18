@@ -54,8 +54,21 @@ select {
 .rem-header-controls {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px 10px;
   flex-wrap: wrap;
+}
+
+@media (max-width: 1120px) {
+  .rem-header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .rem-header-controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
 }
 
 .rem-search-wrap {
@@ -323,17 +336,22 @@ select {
 
 .rem-map-callout {
   position: absolute;
-  bottom: 14px;
-  inset-inline-start: 14px;
+  bottom: 12px;
+  inset-inline-start: 12px;
   z-index: 500;
-  max-width: 360px;
+  max-width: 310px;
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(6px);
   border: 1px solid var(--border-subtle);
   border-inline-start: 4px solid var(--color-primary);
   border-radius: var(--radius-card);
-  padding: 12px 14px;
+  padding: 10px 12px;
   box-shadow: var(--shadow-float);
+}
+
+.rem-map-callout.collapsed {
+  max-width: none;
+  padding: 7px 10px;
 }
 
 /* Tracking Overview (4 KPI Cards under Map) */
@@ -427,11 +445,11 @@ select {
 }
 
 .rem-dev-item {
-  padding: 12px 16px;
+  padding: 13px 16px;
   border-bottom: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .rem-dev-item:last-child {
