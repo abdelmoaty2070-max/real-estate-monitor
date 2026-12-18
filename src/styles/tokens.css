@@ -1,0 +1,52 @@
+:root {
+  /* Brand Colors */
+  --color-primary: #B91C1C;
+  --color-primary-dark: #991B1B;
+  --color-primary-soft: #FEE2E2;
+
+  /* Surfaces & Backgrounds */
+  --bg-page: #FAF8F5;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #F3F1EC;
+
+  /* Text & Borders */
+  --text-primary: #111827;
+  --text-secondary: #4B5563;
+  --border-subtle: #E5E2DC;
+
+  /* Status Colors */
+  --status-delay: #B91C1C;
+  --status-delay-bg: #FEE2E2;
+  --status-ontrack: #15803D;
+  --status-ontrack-bg: #DCFCE7;
+  --status-milestone: #B45309;
+  --status-milestone-bg: #FEF3C7;
+
+  /* Locked Brand Logo Dimensions */
+  --logo-height-desktop: 40px;
+  --logo-height-mobile: 32px;
+
+  /* Shape & Elevation */
+  --radius-card: 10px;
+  --radius-badge: 6px;
+  --shadow-card: 0 1px 3px rgba(17, 24, 39, 0.06);
+  --shadow-float: 0 10px 28px rgba(17, 24, 39, 0.14);
+
+  /* Typography */
+  --font-ar: 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-en: 'Inter', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+}
+
+.site-brand-logo {
+  height: var(--logo-height-desktop);
+  width: auto;
+  flex-shrink: 0;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .site-brand-logo {
+    height: var(--logo-height-mobile);
+  }
+}
