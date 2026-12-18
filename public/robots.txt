@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tactful-lemonchiffon-jaguar-72.hostingersite.com/sitemap.xml
